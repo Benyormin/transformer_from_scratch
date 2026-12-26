@@ -1,0 +1,188 @@
+{
+  "config": {
+    "scratch": {
+      "d_model": 128,
+      "n_heads": 4,
+      "n_layers": 2,
+      "d_ff": 512,
+      "dropout": 0.2,
+      "token_dropout": 0.1
+    },
+    "training": {
+      "epochs": 8,
+      "lr": 0.0005,
+      "weight_decay": 0.01
+    },
+    "ladder": {
+      "A. initial (8 epochs)": null,
+      "B. + 3-epoch schedule": {
+        "data": "plain",
+        "train": {
+          "epochs": 3
+        }
+      },
+      "C. + head+tail truncation": {
+        "data": "head_tail",
+        "train": {
+          "epochs": 3
+        }
+      },
+      "D. + stronger regularisation": {
+        "data": "head_tail",
+        "model": {
+          "dropout": 0.3,
+          "token_dropout": 0.2
+        },
+        "train": {
+          "epochs": 3,
+          "weight_decay": 0.05,
+          "label_smoothing": 0.1
+        }
+      }
+    },
+    "kept_rung": "A. initial (8 epochs)",
+    "max_len": 256,
+    "head": 64,
+    "vocab_size": 30000,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "quick_run": false
+  },
+  "environment": {
+    "torch": "2.14.1+cu130",
+    "python": "3.13.18",
+    "device": "cuda"
+  },
+  "results": {
+    "TF-IDF + logistic regression": {
+      "accuracy": 0.90488,
+      "precision": 0.9052041633306646,
+      "recall": 0.90448,
+      "f1": 0.9048419367747099,
+      "roc_auc": 0.9661724608,
+      "ci95": 0.0036367837890144633,
+      "params": 300000,
+      "train_seconds": 44.87175273599996,
+      "reviews_per_s": 1012.8817863567258,
+      "device": "CPU",
+      "seed_std": null
+    },
+    "Transformer (from scratch, initial)": {
+      "accuracy": 0.8612666666666667,
+      "precision": 0.8938242565520862,
+      "recall": 0.82048,
+      "f1": 0.855257887282181,
+      "roc_auc": 0.9411503136,
+      "ci95": 0.004284945447336393,
+      "params": 4237058,
+      "train_seconds": 139.754883133,
+      "reviews_per_s": 5040.659345130895,
+      "device": "CUDA",
+      "seed_std": 0.004749287665885638
+    },
+    "DistilBERT (first 256 tokens)": {
+      "accuracy": 0.91236,
+      "precision": 0.9059620382767583,
+      "recall": 0.92024,
+      "f1": 0.9130452037941025,
+      "roc_auc": 0.970982176,
+      "ci95": 0.0035052610716158655,
+      "params": 66955010,
+      "train_seconds": 289.16417552300004,
+      "reviews_per_s": 562.1880013078006,
+      "device": "CUDA",
+      "seed_std": null
+    },
+    "DistilBERT (head+tail)": {
+      "accuracy": 0.93364,
+      "precision": 0.925504356699898,
+      "recall": 0.9432,
+      "f1": 0.9342683941519078,
+      "roc_auc": 0.9818312032000001,
+      "ci95": 0.0030855243683798055,
+      "params": 66955010,
+      "train_seconds": 287.0626575430001,
+      "reviews_per_s": 522.2366541492947,
+      "device": "CUDA",
+      "seed_std": null
+    }
+  },
+  "scratch_test_accuracy_per_seed": {
+    "initial": {
+      "42": 0.8622,
+      "43": 0.85612,
+      "44": 0.86548
+    },
+    "final": {
+      "42": 0.8622,
+      "43": 0.85612,
+      "44": 0.86548
+    }
+  },
+  "ladder": [
+    {
+      "rung": "A. initial (8 epochs)",
+      "val accuracy (%)": "88.47 \u00b1 0.40",
+      "min val loss": "0.342",
+      "gain vs previous (pp)": "-"
+    },
+    {
+      "rung": "B. + 3-epoch schedule",
+      "val accuracy (%)": "88.16 \u00b1 0.08",
+      "min val loss": "0.354",
+      "gain vs previous (pp)": "-0.31"
+    },
+    {
+      "rung": "C. + head+tail truncation",
+      "val accuracy (%)": "88.45 \u00b1 0.13",
+      "min val loss": "0.331",
+      "gain vs previous (pp)": "+0.29"
+    },
+    {
+      "rung": "D. + stronger regularisation",
+      "val accuracy (%)": "88.45 \u00b1 0.23",
+      "min val loss": "0.308",
+      "gain vs previous (pp)": "-0.00"
+    }
+  ],
+  "ablations": [
+    {
+      "variant": "final configuration",
+      "params": 4237058,
+      "val. accuracy (%)": "88.47 \u00b1 0.40",
+      "difference (pp)": "-",
+      "verdict": "-"
+    },
+    {
+      "variant": "no positional encoding",
+      "params": 4237058,
+      "val. accuracy (%)": "88.32 \u00b1 0.46",
+      "difference (pp)": "-0.15",
+      "verdict": "within noise"
+    },
+    {
+      "variant": "1 layer",
+      "params": 4038786,
+      "val. accuracy (%)": "88.55 \u00b1 0.06",
+      "difference (pp)": "+0.08",
+      "verdict": "within noise"
+    },
+    {
+      "variant": "4 layers",
+      "params": 4633602,
+      "val. accuracy (%)": "88.36 \u00b1 0.29",
+      "difference (pp)": "-0.11",
+      "verdict": "within noise"
+    },
+    {
+      "variant": "1 attention head",
+      "params": 4237058,
+      "val. accuracy (%)": "88.40 \u00b1 0.14",
+      "difference (pp)": "-0.07",
+      "verdict": "within noise"
+    }
+  ]
+}
